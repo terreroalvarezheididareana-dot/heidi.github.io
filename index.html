@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"> <!-- Definición de codificación para caracteres especiales (acentos, ñ, etc.) -->
+  <meta name="viewport" content="width=device-width,initial-scale=1"> <!-- Hace que la página sea responsiva en móviles -->
+  <title>Jalapa</title>
+  
+    <style>
+      
+    :root{
+      --orange: #ff9129;       /* Color naranja principal */
+      --orange-dark: #ffe5ce;  /* Variación más oscura del naranja */
+      --red: #ffe46c;          /* Rojo acento */
+      --white: #f4ddbe;        /* Blanco */
+      --bg: #ff8635;           /* Fondo general primer color "arriba"*/
+      --radius: 12px;          /* Radio para bordes redondeados para todos los cuadros */
+      --shadow: 0 6px 18px rgba(0,0,0,0.08); /* Sombra estándar para todos los cuadros */
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    .brand{
+      display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.05rem;color: black;
+    }
+    .logo{ /* Cajita con degradado para el logo */
+      width:150px;height:40px;
+      border-radius:7px;
+      background:linear-gradient(200deg,var(--orange),var(--red)); /*Nivel de degradado, naranja y rojo*/
+      display:flex;align-items:center;justify-content:center;
+      color:var(--white);
+      font-weight:500; /*Grosor de las letras*/
+      box-shadow:var(--shadow); /*sombra del logo*/
+    }
+    .h3{
+      background-color: #ffe46c;
+      color: b;
+    }
+    .navegador{
+      display:flex; /*Adapta la flexibilidad de la pantalla*/
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem; /*Espaciado entre el buscador*/
+      padding:1rem 1.25rem; /*Tamaño del navegador y espaciado entre el logo y el inicio*/
+      background:linear-gradient(90deg,var(--white), #fff7f1); /* Fondo claro, degradado del inicio (navegador) */
+      border-bottom:1px solid rgba(240, 24, 24, 0.04);
+      position:sticky; top:0; z-index:30; /* Se mantiene fijo arriba al hacer scroll */
+    }
+    table{color: #000000;}
+    
+    body{
+      margin: 10px; /*Margen de la página, para que no quede pegado*/
+      background: linear-gradient(180deg,var(--bg), #fbb14a); /* Fondo degradado segundo color "abajo*/
+      color:#d04141; /*Letras principales, San Felipe Jalapa de Díaz*/
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;          /* Altura mínima de toda la pantalla */
+      display:flex;
+      flex-direction:column;     /* El body organiza todo en columna */
+    }
+    .menu{display:flex;gap:.85rem;align-items:left} /*Acomodar el ménu con la pantalla, espacio de 0.85 y alineados a la izquierda */
+    .menu a{padding:.8rem .75rem;border-radius:10px;text-decoration:none;color:#000000;font-weight:80} /*radio, tamaño, quitar linea, en color negro y un ancho de 80, ayuda con las letras del menú*/
+    .menu a:hover{background:rgba(222, 50, 150, 0.06);color:blue} /*Al momento de seleccionar pinta el fondo de rosa y las letras lo pone el azul*/
+    
+    .actions{display:flex;gap:.5rem;align-items:center} /*Separaciones entre los botones creados*/
+    .btn{padding:.6rem .9rem;border-radius:10px;border:0;font-weight:700;cursor:pointer;box-shadow:var(--shadow)} /*Botones, radios, ancho y altura de los botonoes*/
+    .btn-primary{background:linear-gradient(180deg,var(--orange),var(--orange-dark));color:var(--white)} /*Degradado del boton*/
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-outline{background:transparent;border:2px solid rgb(255, 4, 4);color: rgb(255, 11, 11)} /*Boton principal, color*/
+    .btn-ghost{background:transparent;color: rgb(160, 245, 33);padding:.4rem} /*Botón de buscar*/
+
+    .hamburger{display:none;background:transparent;border:0;font-size:2.15rem} /*Tamaño del borde y del boton meenú*/
+    @media (max-width:880px){ /*Oculta el menú creado*/
+      .hero{grid-template-columns:1fr;}
+      .menu{display:none}
+      .hamburger{display:inline-flex}
+    }
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;padding:3.5rem 1.25rem;max-width:1100px;margin:1.5rem auto} 
+    .hero-card{background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+    .hero h1{margin:0 0 .5rem;font-size:2rem;color: rgb(119, 0, 0)}
+    .hero p{margin:0 0 1.25rem;color:#000000}
+    .hero {
+  align-items: stretch;
+}
+.hero-card {
+  height: 100%;
+}
+
+
+    .controls{display:flex;gap:.75rem;flex-wrap:wrap}
+    footer{margin-top:auto;padding:1.25rem;background:linear-gradient(90deg,#fff,#fff9f6);text-align:center;color:#666;border-top:1px solid rgba(0,0,0,0.04)}
+
+    /* Utility */
+    .chip{display:inline-flex;gap:.5rem;align-items:center;padding:.35rem .6rem;border-radius:999px;background:linear-gradient(90deg,#fff,#fff6f2);border:1px solid rgba(0,0,0,0.03);font-weight:600}
+
+    </style>
+    </head>
+    <body>
+        <nav class="navegador" role="navigation" aria-label="Principal">
+            <!-- Logo y nombre -->
+            <div class="brand">
+              <div class="logo" aria-hidden>Mazateco</div> 
+              <div>
+                <div style="font-size:.9rem" >San Felipe Jalapa de Díaz</div> <!--Tamaño de letras-->
+                <div style="font-size:.7rem;color:#000000;margin-top:2px">Lengua Indigena</div> <!--Tamaño de letras y color-->
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ghost" title="Buscar">🔍</button>
+              <button class="btn btn-outline">Principal</button>
+              <button class="btn btn-primary">Tabla</button>
+              <button class="hamburger" id="hamb" aria-controls="menu" aria-expanded="false">📚</button>
+            </div>
+            <!--Menú-->
+            <div class="menu" id="menu">
+                <a href="nuevo.html#datos">Datos técnicos y léxicos de la lengua</a>
+                <a href="#">Vocabulario</a>
+                <a href="#">Fonología y características gramaticales</a>
+                <a href="#">Uso actual, revilitación y educación</a>
+                <a href="#">Importancia cultral y simbólica</a>
+              </div>
+            </nav>
+            <script>
+              // Interacción simple para el menú hamburger
+              (function(){
+                const hamb = document.getElementById('hamb');
+                const menu = document.getElementById('menu');
+                hamb.addEventListener('click', ()=>{ /*Al hacer click se expande*/
+                  const expanded = hamb.getAttribute('aria-expanded') === 'true';
+                  hamb.setAttribute('aria-expanded', String(!expanded)); /*Expande el menú*/
+                  if(menu.style.display === 'flex'){
+                    menu.style.display = '';
+                  } else {
+                    menu.style.display = 'flex';
+                    menu.style.flexDirection = 'column'; /*Presenta el menú oculto en columna*/
+                    menu.style.position = 'absolute'; /*Permite que el menú no modifique el tamaño del buscador y cree su propio espacio*/
+                    menu.style.right = '1rem'; /*El espacio que hay entre el botón y el generador del menú*/
+                    menu.style.top = '64px'; /*El espacio tambien, solo que hacia abajo o arriba, el anterior era a la derecha*/
+                    menu.style.background = 'orange'; /*Color del fondo del menú*/
+                    menu.style.padding = '0.6rem'; /*Tamaño del recuadro donde aparece el menú*/
+                    menu.style.borderRadius = '10px'; /*Borde redondo del recuadro*/
+                    menu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
+                  }
+                });
+              })();
+            </script>
+              <header class="hero" role="region" aria-label="Hero">
+                <section class="hero-card">
+                  <h1>Mazateco de Jalapa de Díaz: historia, fonología, revitalización y vocabulario</h1>
+                  <p>En las profundidades de las montañas de Oaxaca, resuena una lengua que encapsula la riqueza
+                    cultural y la historia de un pueblo indígena: el mazateco de Jalapa de Díaz. Este idioma, perteneciente a la familia lingüística otomangueana, se ha transmitido de generación en generación, tejiendo la narrativa de un pueblo que ha sabido adaptarse a los cambios del tiempo mientras mantiene viva su identidad ancestral.
+                    El territorio histórico de los mazatecos abarca una región montañosa en el norte de Oaxaca, donde el río Santo Domingo serpentea entre verdes valles y escarpadas colinas. En la actualidad, Jalapa de Díaz sigue siendo un núcleo importante para los hablantes de este dialecto mazateco, aunque la migración y la urbanización
+                    han dispersado a algunos hablantes hacia otras áreas urbanas dentro y fuera de México.
+                    Se estima que alrededor de 200,000 personas hablan alguna forma del mazateco, aunque el número específico de hablantes del dialecto de Jalapa de Díaz es menor. Este idioma enfrenta los retos de la globalización y la asimilación cultural, lo que pone en riesgo su vitalidad. Sin embargo, sigue siendo un componente crucial
+                    de la identidad para sus hablantes, quienes lo utilizan en ceremonias tradicionales, en la transmisión de saberes ancestrales y en la vida cotidiana.
+                    En Jalapa de Díaz, el mazateco resuena no solo en el ámbito familiar y comunitario, sino también en la esfera pública, aunque en menor medida. Los esfuerzos de revitalización y educación bilingüe buscan fortalecer su uso entre las nuevas generaciones, asegurando así que esta lengua milenaria siga siendo un pilar de la cultura mazateca.
+                  </p>
+                  <img src="jalapa.jpg" width="300" height="300" border="3">
+                  <img src="san-felipe-jalapa-de-diaz.jpg" width="300" height="300" border="3">
+                </section>
+                <aside style="padding:1rem;">
+                  <div style="background:linear-gradient(180deg,#fff,#fff7f2);border-radius:12px;padding:1rem;box-shadow:var(--shadow);">
+                    <h3 style="margin-top:0;color: rgb(86, 6, 6)">Vocabulario y expresiones</h3>
+                    <p style="margin:0 0 1rem;color:#913434">
+                      <table border="1">
+                        <tr>
+                          <td>
+                            <h3>Palabra enn lengua Mazateco de Jalpa de Díaz</h3>
+                          </td>
+                          <td>
+                            <h3>Significado</h3>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>Nuu</h4>
+                          </td>
+                          <td>
+                            tierra/pueblo
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>Kjini</h4>
+                          </td>
+                          <td>
+                            Lluvia
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>Jña’a</h4>
+                          </td>
+                          <td>
+                            madre
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Ta'a
+                            </h4>
+                          </td>
+                          <td>
+                            padre
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Tjo'yo
+                            </h4>
+                          </td>
+                          <td>
+                            nube
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              E'e
+                            </h4>
+                          </td>
+                          <td>
+                            casa
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Kjo kjo
+                            </h4>
+                          </td>
+                          <td>
+                            sol
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Nde’ni
+                            </h4>
+                          </td>
+                          <td>
+                            agua
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              yuku
+                            </h4>
+                          </td>
+                          <td>
+                            árbol
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Chjota
+                            </h4>
+                          </td>
+                          <td>
+                            fuego
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Xini
+                            </h4>
+                          </td>
+                          <td>
+                            montaña
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Tsiyo
+                            </h4>
+                          </td>
+                          <td>
+                            flor
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Kni'na
+                            </h4>
+                          </td>
+                          <td>
+                            espíritu
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Sjo'o
+                            </h4>
+                          </td>
+                          <td>
+                            cántico sagrado
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <h4>
+                              Yoo
+                            </h4>
+                          </td>
+                          <td>
+                            tiempo
+                          </td>
+                        </tr>
+                      </table>
+                      </p>
+                  </div>
+                </aside>
+
+                <aside style="padding:1rem;">
+                  <div style="background:linear-gradient(180deg,#fff,#fff7f2);border-radius:12px;padding:1rem;box-shadow:var(--shadow);">
+                    <h3 style="margin-top:0;color: rgb(86, 6, 6)">Datos técnicos y léxicos de la lengua</h3>
+                    <p style="margin:0 0 1rem;color:#913434">
+                      <table border="1">
+                        <tr>
+                          <td>
+                            <h3>Elemento <br></h3>
+                          </td>
+                          <td>
+                            <h3> Descripción</h3>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Nombre en lengua nativa.
+                          </td>
+                          <td>
+                            Mazateco de Jalapa de Díaz
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Nombre alternativo
+                          </td>
+                          <td>
+                            Mazatec
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Familia lingüistica
+                          </td>
+                          <td>
+                            Otomangueana
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Escritura
+                          </td>
+                          <td>
+                            Latina (adaptada)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Tipo de lengua
+                          </td>
+                          <td>
+                            Tonal, aglutinante
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Número de hablantes
+                          </td>
+                          <td>
+                            Aproximadamente 200,000 en todas las variantes
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Territorio actual
+                          </td>
+                          <td>
+                            Jalapa de Díaz, Oaxaca
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Variantes dialectales
+                          </td>
+                          <td>
+                            Varias, principalmente en Oaxaca
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Códigos ISO
+                          </td>
+                          <td>
+                            maj (para el mazateco general)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Palabra clave cultural
+                          </td>
+                          <td>
+                            Nuu (tierra/pueblo)
+                          </td>
+                        </tr>
+                      </table>
+                    </p>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:.6rem">
+                    </aside>
+                    <section class="hero-card">
+                      <h1>Familia lingüística y clasificación</h1>
+                      <p>
+                        El mazateco de Jalapa de Díaz pertenece a la familia otomangueana, conocida por su diversidad estructural y por sus sistemas tonales complejos.
+                        Esta familia incluye otras lenguas habladas en México como el mixteco, el zapoteco y el otomí. El mazateco se subdivide en varios dialectos, que
+                        aunque comparten una base léxica y estructural común, presentan variaciones significativas en fonología y vocabulario, reflejo de la geografía
+                        fragmentada de la región.
+                      </p>
+                      <aside>
+                      </section>
+                      <section class="hero-card">
+                        <h1>Fonología y características gramaticales
+                        </h1>
+                        <p>
+                          La lengua mazateca es tonal, lo que significa que el tono en que se pronuncia una palabra puede cambiar su significado. Además, presenta rasgo
+                          como la nasalización y la glotalización. Es aglutinante, formando palabras complejas por la unión de múltiples morfemas, cada uno portando significado.
+                          La estructura gramatical favorece un orden de palabras VSO (verbo-sujeto-objeto), aunque este puede variar dependiendo del contexto discursivo.
+                        </p>
+                      <section class="hero">
+                        <h2>Uso actual, revitalización y educación
+                        </h2>
+                        <p>
+                          El mazateco de Jalapa de Díaz se habla principalmente en contextos comunitarios y familiares. No tiene estatus oficial, pero es reconocido en iniciativas
+                          de educación bilingüe. Existen programas de radio, y recientemente, aplicaciones móviles y sitios web han empezado a incluir recursos en mazateco para apoyar
+                          su aprendizaje y preservación.
+                        </p>
+                      </section> 
+                      </section>
+                      <section class="hero-card">
+                        <h1>Importancia cultural y simbólica
+                        </h1>
+                        <p>
+                          El mazateco de Jalapa de Díaz no es solo un medio de comunicación, sino un vehículo de conocimiento ancestral. Expresa la cosmovisión mazateca, que integra la
+                          relación del hombre con la naturaleza, los ciclos agrícolas y las prácticas espirituales. “Nuu” (tierra/pueblo) y “kni’na” (espíritu)son ejemplos de cómo el idioma
+                          encapsula conceptos que son pilares de la identidad mazateca.
+                        </p>
+                        </section>
+                      </header>
+                      </main>
+                      <section class="hero-card">
+                        <form>
+                          Nombre: <input type="text" name="nombre" size="30" maxlength="5">
+                          <br>
+                          Sexo
+                          <br>
+                          <input type="radio" name="Sexo" value="varon" checked> Hombre
+                          <br>
+                          <input type="radio" name="Sexo" value="Mujer"> Mujer
+                          <br>
+                          Correo electronico: <input type="text" name="nombre" size="30" maxlength="5">
+                          <br>
+                          Comentarios de satisfacci&oacute;n
+                          <br>
+          
+                          <textarea cols="30" rows="7" name="comentarios" > Dejanos un comentario </textarea>
+                          <br>
+          
+                          <input type="checkbox" name="Recibir_info">
+                          Deseo públicar mi comentario.
+                          <br>
+                          <br>
+                          <br>
+                          <input type="submit" value="enviar comentario">
+                          <input type="reset" value="Borrar todo">
+                      </form>
+                    </section>
+                      <footer>
+                        © <strong>Mazateco Jalapa de Díaz</strong> Heidi Dareana Terrero Alvarez <time datetime="2025-09-26">26 de septiembre de 2025</time>.
+                      </footer>
+    </body>
+</html>
